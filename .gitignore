@@ -1,0 +1,22 @@
+# Python artefacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment and logs
+.env
+*.log
+
+# Collected data (may contain unreviewed external text)
+data/raw_jobs.json
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

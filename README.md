@@ -73,6 +73,45 @@ python -m src.main --all
 
 Grafikler `docs/figures/top_15_skills.png` ve `docs/figures/top_10_cooccurrence.png` olarak kaydedilir. Testler gerçek API çağrısı yapmaz; mock kullanır.
 
+## Görsel Çıktılar
+
+### En sık talep edilen teknik beceriler
+
+![En sık talep edilen 15 teknik beceri](docs/figures/top_15_skills.png)
+
+### Beceri birlikte-oluşum matrisi
+
+![En sık birlikte geçen beceri çiftleri](docs/figures/top_10_cooccurrence.png)
+
+## Testler
+
+Test paketi `tests/test_project.py` içinde 6 deterministik birim testi içerir:
+
+| Test | Doğrulanan davranış |
+|---|---|
+| `test_baseline_regex_boundaries` | Java/JavaScript, C#/C++ ve belirsiz `Go` eşleşmeleri |
+| `test_skill_normalization` | React.js, NodeJS ve POSTGRES varyasyonlarının standardizasyonu |
+| `test_llm_schema_validation_and_retry` | Bozuk ilk yanıtta retry ve Pydantic doğrulaması |
+| `test_evaluator_metrics` | Bilinen TP/FP/FN kümesinde Precision, Recall ve F1 hesabı |
+| `test_collector_anonymization` | E-posta ve telefon bilgilerinin anonimleştirilmesi |
+| `test_prepare_draft_schema` | Ground Truth taslak dosyasının zorunlu alanları |
+
+Testler mock nesneleriyle dış API çağrılarını izole eder; API kredisi tüketmez ve
+ağ bağlantısı gerektirmez.
+
+```powershell
+python -m pytest -q
+```
+
+Beklenen başarılı çıktı:
+
+```text
+6 passed
+```
+
+Testler kod davranışını doğrular. LLM doğruluğu ve veri kalitesi için ayrıca
+insan etiketli Ground Truth değerlendirmesi çalıştırılmalıdır.
+
 ## Örnek Çıktı
 
 ```json
